@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Berita — Portal Universitas Negeri Banjarmasin (UNIBAN)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Header & Navbar (Shared Public Shell) -->
+  <header class="sticky top-0 z-40 bg-surface-card border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../beranda-portal-uniban/BerandaPortalUniban.html" class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-10 h-10 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 6.5V12.5C3 17.75 6.84 22.64 12 24C17.16 22.64 21 17.75 21 12.5V6.5L12 2Z" fill="#0F2A4A" stroke="#F59E0B" stroke-width="1.8"/>
+            <path d="M8 10V14.5C8 16.43 9.79 18 12 18C14.21 18 16 16.43 16 14.5V10" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="8" r="1.5" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-primary leading-tight">Universitas Negeri Banjarmasin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Portal Resmi UNIBAN</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="../beranda-portal-uniban/BerandaPortalUniban.html" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change">Beranda</a>
+        <a href="../beranda-portal-uniban/BerandaPortalUniban.html#profil" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change">Profil</a>
+        <a href="../beranda-portal-uniban/BerandaPortalUniban.html#prodi" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change">Program Studi</a>
+        <a href="../kalender-akademik/KalenderAkademik.html" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change">Kalender Akademik</a>
+        <a href="#berita" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-accent pb-0.5">Berita</a>
+        <a href="../beranda-portal-uniban/BerandaPortalUniban.html#fasilitas" data-design-text-token="label-lg" class="font-label text-label-lg text-text-secondary hover:text-primary transition-colors duration-state-change">Fasilitas</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../login-admin/LoginAdmin.html" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-card text-primary hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="lg:hidden border-t border-outline-variant bg-surface-card px-gutter-md py-gutter-md">
+      <nav aria-label="Navigasi Mobile" class="flex flex-col gap-gutter-sm">
+        <a href="../beranda-portal-uniban/BerandaPortalUniban.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface px-gutter-sm py-2 rounded hover:bg-surface-subtle">Beranda</a>
+        <a href="../kalender-akademik/KalenderAkademik.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface px-gutter-sm py-2 rounded hover:bg-surface-subtle">Kalender Akademik</a>
+        <a href="#berita" data-design-text-token="label-lg" class="font-label text-label-lg text-primary px-gutter-sm py-2 rounded bg-primary-container">Berita</a>
+        <a href="../login-admin/LoginAdmin.html" data-design-text-token="label-lg" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Masuk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="berita" class="flex-1 py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Page Title & Search Bar -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="inline-flex w-fit px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Publikasi Kampus</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Berita UNIBAN</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Liputan terbaru kegiatan akademik, riset, dan pengabdian masyarakat Universitas Negeri Banjarmasin.</p>
+        </div>
+        <div class="w-full md:w-80 relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari berita kampus..." class="w-full rounded border border-outline bg-surface-card text-on-surface pl-9 pr-3 py-2.5 text-body-md placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </div>
+      </div>
+
+      <!-- 3-Column Responsive Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-surface-card rounded-md border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="../../images/news_lab.jpg" alt="Peresmian Laboratorium Riset Lahan Basah" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Riset</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">18 Des 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">UNIBAN Resmikan Laboratorium Riset Lahan Basah Terpadu</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Fasilitas baru ini dilengkapi instrumen pemantauan hidrologi dan kualitas air untuk mendukung penelitian dosen dan mahasiswa.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg">
+            <a href="../detail-berita/DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Baca Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="bg-surface-card rounded-md border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="../../images/news_smartcity.jpg" alt="Simposium Nasional Kota Cerdas" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Akademik</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">12 Des 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Simposium Nasional Kota Cerdas Digelar di Auditorium UNIBAN</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Pakar tata kota dan akademisi se-Kalimantan membahas integrasi transportasi sungai dengan sistem informasi perkotaan.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg">
+            <a href="../detail-berita/DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Baca Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="bg-surface-card rounded-md border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="../../images/news_kkn.jpg" alt="Mahasiswa KKN UNIBAN" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Pengabdian</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">05 Des 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Mahasiswa KKN Kembangkan Sistem Pemantauan Kualitas Air Sungai</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Tim mahasiswa lintas fakultas memasang sensor IoT sederhana di tiga titik permukiman tepi Sungai Martapura.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg">
+            <a href="../detail-berita/DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Baca Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="bg-surface-card rounded-md border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="../../images/facility_library.jpg" alt="Digitalisasi Koleksi Perpustakaan Pusat" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kampus</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">28 Nov 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Perpustakaan Pusat Tambah 12.000 Akses Jurnal Internasional</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Seluruh sivitas akademika kini dapat mengakses basis data jurnal bereputasi dari dalam maupun luar jaringan kampus.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg">
+            <a href="../detail-berita/DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Baca Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="bg-surface-card rounded-md border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="../../images/campus_hero.jpg" alt="Kerja Sama Internasional UNIBAN" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Kemitraan</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">20 Nov 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">UNIBAN Jalin Kolaborasi Pertukaran Mahasiswa ASEAN</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Sebanyak 25 mahasiswa terpilih akan mengikuti program riset semester pendek di universitas mitra Malaysia dan Thailand.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg">
+            <a href="../detail-berita/DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Baca Selengkapnya →</a>
+          </div>
+        </article>
+
+        <article class="bg-surface-card rounded-md border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="../../images/facility_auditorium.jpg" alt="Kuliah Umum Mahasiswa Baru" class="w-full h-48 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kemahasiswaan</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary tabular-nums">11 Nov 2026</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Inkubator Bisnis Mahasiswa UNIBAN Raih Pendanaan Nasional</h2>
+              <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Tiga tim rintisan teknologi hijau binaan UNIBAN lolos seleksi hibah kewirausahaan mahasiswa tingkat nasional.</p>
+            </div>
+          </div>
+          <div class="px-gutter-lg pb-gutter-lg">
+            <a href="../detail-berita/DetailBerita.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Baca Selengkapnya →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Pagination -->
+      <nav aria-label="Paginasi Berita" class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md">
+        <p data-design-text-token="body-md" class="text-body-md text-text-secondary tabular-nums">Halaman 1 dari 6</p>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Halaman sebelumnya" class="w-9 h-9 rounded border border-outline-variant bg-surface-card text-text-secondary hover:bg-surface-subtle flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" aria-current="page" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-lg tabular-nums">1</button>
+          <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-lg tabular-nums">2</button>
+          <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface-subtle font-label text-label-lg tabular-nums">3</button>
+          <button type="button" aria-label="Halaman berikutnya" class="w-9 h-9 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface-subtle flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <!-- Footer (Shared Public Shell) -->
+  <footer class="bg-primary text-on-primary pt-gutter-xl pb-gutter-lg">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-primary-hover">
+      <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Universitas Negeri Banjarmasin (UNIBAN)</span>
+        <p data-design-text-token="body-md" class="text-body-md text-primary-container max-w-prose">Jl. Brigjen H. Hasan Basri No. 88, Kayu Tangi, Banjarmasin Utara, Kalimantan Selatan 70123</p>
+        <p data-design-text-token="body-md" class="text-body-md text-primary-container tabular-nums">Telp: (0511) 3304-812 • Email: humas@uniban.ac.id</p>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Tautan Cepat</span>
+        <ul class="grid grid-cols-2 gap-gutter-xs">
+          <li><a href="../beranda-portal-uniban/BerandaPortalUniban.html" data-design-text-token="body-md" class="text-body-md text-primary-container hover:text-on-primary">Beranda</a></li>
+          <li><a href="../kalender-akademik/KalenderAkademik.html" data-design-text-token="body-md" class="text-body-md text-primary-container hover:text-on-primary">Kalender Akademik</a></li>
+          <li><a href="#berita" data-design-text-token="body-md" class="text-body-md text-primary-container hover:text-on-primary">Berita Kampus</a></li>
+          <li><a href="../login-admin/LoginAdmin.html" data-design-text-token="body-md" class="text-body-md text-primary-container hover:text-on-primary">Portal Admin</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Layanan Akademik</span>
+        <p data-design-text-token="body-md" class="text-body-md text-primary-container">Senin–Jumat: 08.00–16.00 WITA</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pt-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">© 2026 Universitas Negeri Banjarmasin. Hak Cipta Dilindungi.</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Kota Seribu Sungai • Riset &amp; Inovasi Kota Cerdas</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          const isHidden = menu.hasAttribute('hidden');
+          if (isHidden) { menu.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+          else { menu.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

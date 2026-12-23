@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs — Portal UNIBAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Tabs</h1>
+    <p class="text-body-md text-text-secondary">
+      Pil filter semester pada Beranda dan Halaman Kalender Akademik UNIBAN.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm">horizontal</h2>
+    <p class="text-body-md text-text-secondary mb-gutter-lg">
+      Pil filter horizontal untuk memilih Semua Semester, Ganjil, Genap, atau Semester Pendek.
+    </p>
+    <div>
+      <!-- COMPONENT: tabs-horizontal -->
+      <div
+        data-component-id="tabs-horizontal"
+        data-component-type="tabs"
+        data-component-variant="horizontal"
+      >
+        <div role="tablist" aria-label="Filter Semester" class="flex flex-wrap items-center gap-gutter-sm">
+          <button
+            role="tab"
+            id="tab-semua"
+            aria-selected="true"
+            aria-controls="panel-semua"
+            tabindex="0"
+            class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Semua Semester</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-ganjil"
+            aria-selected="false"
+            aria-controls="panel-ganjil"
+            tabindex="-1"
+            class="px-gutter-md py-2 rounded-full bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Ganjil 2026/2027</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-genap"
+            aria-selected="false"
+            aria-controls="panel-genap"
+            tabindex="-1"
+            class="px-gutter-md py-2 rounded-full bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Genap 2026/2027</span>
+          </button>
+        </div>
+
+        <div
+          role="tabpanel"
+          id="panel-semua"
+          aria-labelledby="tab-semua"
+          tabindex="0"
+          class="mt-gutter-md"
+        >
+          <p data-design-text-token="body-md" class="text-body-md text-text-secondary">Menampilkan seluruh agenda akademik aktif.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

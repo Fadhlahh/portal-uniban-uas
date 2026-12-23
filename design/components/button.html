@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Portal UNIBAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Button</h1>
+    <p class="text-body-md text-text-secondary">
+      Tombol aksi utama dan sekunder untuk navigasi portal, filter kalender akademik, formulir masuk, dan operasi CRUD admin UNIBAN.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm">primary &amp; secondary</h2>
+    <p class="text-body-md text-text-secondary mb-gutter-lg">
+      Gunakan varian primary untuk aksi utama (mis. Masuk, Lihat Program Studi), accent untuk sorotan CTA hero, dan secondary untuk aksi pendamping.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-primary -->
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk ke Portal</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-card text-primary border border-outline hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change disabled:opacity-50"
+      >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Kalender Akademik</span>
+      </button>
+
+      <!-- COMPONENT: button-accent -->
+      <button
+        data-component-id="button-accent"
+        data-component-type="button"
+        data-component-variant="accent"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-accent-bright text-on-accent-bright hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change"
+      >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Program Studi</span>
+      </button>
+
+      <!-- COMPONENT: button-primary-disabled -->
+      <button
+        data-component-id="button-primary-disabled"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        disabled
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary opacity-50 cursor-not-allowed"
+      >
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Nonaktif</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm">icon</h2>
+    <p class="text-body-md text-text-secondary mb-gutter-lg">
+      Tombol ikon untuk menu mobile, aksi ubah/hapus baris tabel, dan kontrol paginasi.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Tutup dialog"
+        class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm">with-icon</h2>
+    <p class="text-body-md text-text-secondary mb-gutter-lg">
+      Tombol berikon untuk aksi tambah data pada dashboard admin seperti "+ Tambah Agenda".
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Agenda</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

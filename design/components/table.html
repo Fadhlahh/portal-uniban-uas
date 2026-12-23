@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Portal UNIBAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Table</h1>
+    <p class="text-body-md text-text-secondary">
+      Tabel manajemen data CRUD pada Dashboard Admin/Editor UNIBAN, termasuk tabel Kelola Kalender Akademik.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm">standard</h2>
+    <p class="text-body-md text-text-secondary mb-gutter-lg">
+      Tabel standar dengan header tegas dan baris bernapas untuk keterbacaan data akademik.
+    </p>
+    <div>
+      <!-- COMPONENT: table-standard -->
+      <div
+        data-component-id="table-standard"
+        data-component-type="table"
+        data-component-variant="standard"
+        class="bg-surface-card rounded-md border border-outline-variant overflow-x-auto"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-subtle border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-md py-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase">Kegiatan</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase">Tahun Akademik</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase">Semester</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase">Tanggal</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase">Status</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface transition-colors duration-state-change">
+              <td class="px-gutter-md py-3.5">
+                <span data-design-text-token="body-md" class="text-body-md font-semibold text-on-surface">Registrasi Ulang &amp; Pengisian KRS</span>
+              </td>
+              <td class="px-gutter-md py-3.5 tabular-nums">
+                <span data-design-text-token="body-md" class="text-body-md text-text-secondary">2026/2027</span>
+              </td>
+              <td class="px-gutter-md py-3.5">
+                <span data-design-text-token="label-sm" class="inline-flex px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Ganjil</span>
+              </td>
+              <td class="px-gutter-md py-3.5 tabular-nums">
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">14–25 Agu 2026</span>
+              </td>
+              <td class="px-gutter-md py-3.5">
+                <span data-design-text-token="label-sm" class="inline-flex px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terbit</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

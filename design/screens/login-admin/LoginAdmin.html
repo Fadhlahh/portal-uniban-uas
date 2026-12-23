@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Portal Administrasi UNIBAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col items-center justify-center p-gutter-md">
+
+  <main class="w-full max-w-md flex flex-col gap-gutter-lg">
+    <div class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Crest & Title -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-14 h-14 rounded-md bg-primary flex items-center justify-center" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L3 6.5V12.5C3 17.75 6.84 22.64 12 24C17.16 22.64 21 17.75 21 12.5V6.5L12 2Z" fill="#0F2A4A" stroke="#F59E0B" stroke-width="1.8"/>
+            <path d="M8 10V14.5C8 16.43 9.79 18 12 18C14.21 18 16 16.43 16 14.5V10" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="8" r="1.5" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Portal Administrasi UNIBAN</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-text-secondary">
+          Masuk menggunakan akun Admin atau Editor institusi untuk mengelola konten portal.
+        </p>
+      </div>
+
+      <!-- Login Form -->
+      <form action="../dashboard-admin/DashboardAdmin.html" class="flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email Institusi</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+            <input
+              type="email"
+              required
+              placeholder="admin@uniban.ac.id"
+              inputmode="email"
+              class="w-full rounded border border-outline bg-surface-card text-on-surface pl-10 pr-gutter-md py-2.5 text-body-md placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            >
+          </div>
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kata Sandi</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-text-secondary absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+            <input
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full rounded border border-outline bg-surface-card text-on-surface pl-10 pr-gutter-md py-2.5 text-body-md placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            >
+          </div>
+        </label>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+            <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+            <span data-design-text-token="body-md" class="text-body-md text-text-secondary">Ingat saya</span>
+          </label>
+          <a href="#" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Lupa kata sandi?</a>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button
+          type="submit"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk</span>
+        </button>
+      </form>
+
+      <div class="pt-gutter-md border-t border-outline-variant text-center">
+        <a href="../beranda-portal-uniban/BerandaPortalUniban.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">
+          ← Kembali ke Beranda Publik
+        </a>
+      </div>
+    </div>
+
+    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary text-center">
+      © 2026 Universitas Negeri Banjarmasin (UNIBAN)
+    </p>
+  </main>
+
+</body>
+</html>

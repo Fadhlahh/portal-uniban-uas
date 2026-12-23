@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary: #0F2A4A;
+    --color-primary-hover: #173151;
+    --color-primary-container: #D4E3FF;
+    --color-on-primary-container: #001C3A;
+    --color-accent: #D97706;
+    --color-accent-bright: #F59E0B;
+    --color-accent-container: #FFEDE3;
+    --color-on-accent-container: #4D2600;
+    --color-surface: #F8FAFC;
+    --color-on-surface: #0F172A;
+    --color-surface-card: #FFFFFF;
+    --color-surface-subtle: #EFF1F3;
+    --color-text-secondary: #475569;
+    --color-outline: #CBD5E1;
+    --color-outline-variant: #E2E8F0;
+    --color-success: #15803D;
+    --color-success-container: #DCFCE7;
+    --color-warning: #B45309;
+    --color-warning-container: #FEF3C7;
+    --color-error: #BA1A1A;
+    --color-error-container: #FFDAD6;
+}
+
+[x-cloak] {
+    display: none !important;
+}
